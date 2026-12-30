@@ -66,6 +66,7 @@ export interface SearchConfig {
 		marginalia?: BackendConfig;
 
 		serper?: BackendConfig;
+		serpapi?: BackendConfig;
 		tavily?: BackendConfig;
 		exa?: BackendConfig;
 		exa_mcp?: BackendConfig;

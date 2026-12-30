@@ -114,6 +114,7 @@ The `web_read` tool supports these parameters:
 | 15  | **You.com**           | $100 free credits             |   Yes    | [api.you.com](https://api.you.com/docs)                            |
 | 16  | **fastCRW**           | 500 free credits/mo           |   Yes    | [github.com/Fast-API-Team/fastcrw](https://github.com/Fast-API-Team/fastcrw) |
 | 17  | **Sofya**             | Search + fetch (250+ parsers) |   Yes    | [sofya.co](https://sofya.co)                                       |
+| 18  | **SerpAPI** (Google)  | 100 searches/month            |   Yes    | [serpapi.com](https://serpapi.com/manage-api-key)                  |
 
 > *Brave LLM Context uses same API key as Brave Search.
 >
@@ -130,6 +131,8 @@ The `web_read` tool supports these parameters:
 > **Firecrawl** uses `api.firecrawl.dev/v2/search` with a `data.web[]` response shape. The v1 endpoint is deprecated.
 >
 > **Exa** (March 2026) includes content for the first 10 results per request at no extra cost. Content extraction is enabled by default.
+>
+> **SerpAPI** (`serpapi`) is separate from Serper. It calls `GET https://serpapi.com/search.json` with `engine=google`; SerpAPI requires the key as the `api_key` query parameter, so the request URL is treated as secret and errors report only fixed categories (status class, malformed response, timeout/abort/network). Convenience env var: `SEARCH_SERPAPI_API_KEY`.
 >
 > **Sofya** provides both search and fetch (web_read reader) from a single API key. The fetch reader uses 250+ site-specific parsers for clean markdown extraction.
 
@@ -151,6 +154,7 @@ Configure backends globally (all projects) or per-project:
     "jina": { "enabled": true, "apiKey": "JINA_API_KEY" },
     "brave-llm": { "enabled": true, "apiKey": "BRAVE_API_KEY" },
     "serper": { "enabled": true, "apiKey": "SERPER_API_KEY" },
+    "serpapi": { "enabled": true, "apiKey": "SEARCH_SERPAPI_API_KEY" },
     "tavily": { "enabled": true, "apiKey": "TAVILY_API_KEY" },
     "brave": { "enabled": true, "apiKey": "BRAVE_API_KEY" },
     "exa": { "enabled": true, "apiKey": "EXA_API_KEY" },

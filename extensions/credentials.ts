@@ -100,6 +100,8 @@ export const FALLBACK_ENV_MAP: Record<string, string> = {
 	youcom: "SEARCH_YOUCOM_API_KEY",
 	linkup: "SEARCH_LINKUP_API_KEY",
 	fastcrw: "SEARCH_FASTCRW_API_KEY",
+	// Appended last so auto-enable ordering of pre-existing backends is unchanged.
+	serpapi: "SEARCH_SERPAPI_API_KEY",
 };
 
 /** Lazy resolution: config.apiKey → resolveConfigValue() → FALLBACK_ENV_MAP fallback. */

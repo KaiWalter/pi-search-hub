@@ -9,6 +9,7 @@
     "jina": { "enabled": true },
     "marginalia": { "enabled": true },
     "serper": { "enabled": true, "apiKey": "SERPER_API_KEY" },
+    "serpapi": { "enabled": false, "apiKey": "SEARCH_SERPAPI_API_KEY" },
     "brave": { "enabled": true, "apiKey": "BRAVE_API_KEY" },
     "tavily": { "enabled": true, "apiKey": "TAVILY_API_KEY" },
     "exa": { "enabled": true, "apiKey": "EXA_API_KEY" },

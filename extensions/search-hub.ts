@@ -6,6 +6,7 @@
  *   jina          — ✅ Free tier (API key optional for higher rate limits), full markdown via s.jina.ai
  *   marginalia    — ✅ Anti-SEO, "public" key optional. 354ms avg
  *   serper        — ✅ Google via serper.dev, 2500 free/mo. 667ms
+ *   serpapi       — ✅ Google via serpapi.com (SEARCH_SERPAPI_API_KEY)
  *   brave         — ✅ Brave Search, 2000 free/mo. 460ms
  *   tavily        — ✅ AI search, 1000 free/mo. 356ms BEST QUALITY
  *   exa           — ✅ AI-native, 1000 free/mo. 137ms FASTEST
@@ -72,7 +73,7 @@ export default function (pi: ExtensionAPI) {
 		description:
 			"Search the web using one of several backend search engines. " +
 			"Supports DuckDuckGo (free, no key), " +
-			"Marginalia Search (free, shared public key), Serper, Tavily, Exa, Brave, " +
+			"Marginalia Search (free, shared public key), Serper, SerpAPI, Tavily, Exa, Brave, " +
 			"LangSearch, Firecrawl, WebSearchAPI, Perplexity Sonar, and SearXNG (most need API keys). " +
 			"The best available backend is used automatically. " +
 			"Use combine=true to query all enabled backends in parallel for broader coverage. " +
@@ -96,7 +97,7 @@ export default function (pi: ExtensionAPI) {
 				}),
 			),
 			backend: Type.Optional(
-				StringEnum(["duckduckgo", "jina", "marginalia", "serper", "tavily", "exa", "exa_mcp",
+				StringEnum(["duckduckgo", "jina", "marginalia", "serper", "serpapi", "tavily", "exa", "exa_mcp",
 					"openai-codex", "brave", "brave-llm", "langsearch", "firecrawl", "websearchapi", "perplexity",
 					"searxng", "linkup", "youcom", "fastcrw", "sofya", "auto"] as const, {
 					description:

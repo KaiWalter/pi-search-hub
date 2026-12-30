@@ -11,6 +11,7 @@ import { recordBackendSuccess, recordBackendFailure } from "../scoring.js";
 import { searchDuckDuckGo } from "./duckduckgo.js";
 import { searchMarginalia } from "./marginalia.js";
 import { searchSerper } from "./serper.js";
+import { searchSerpApi } from "./serpapi.js";
 import { searchTavily } from "./tavily.js";
 import { searchExa } from "./exa.js";
 import { searchExaMCP } from "./exa-mcp.js";
@@ -270,6 +271,18 @@ export const BACKEND_DEFS: Record<string, BackendRunner> = {
 				searchDepth: backendConfig?.searchDepth,
 				topic: backendConfig?.topic,
 			});
+			return { results: result.results };
+		},
+	},
+	serpapi: {
+		needsKey: true,
+		needsKeyFromConfig: false,
+		optionalKey: false,
+		needsInstanceUrl: false,
+		label: "SerpAPI",
+		setupLabel: "SerpAPI (Google via serpapi.com, 100 free/mo)",
+		search: async (query, numResults, { key, signal }) => {
+			const result = await searchSerpApi(query, numResults, key!, signal);
 			return { results: result.results };
 		},
 	},
